@@ -1,0 +1,181 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-neon-purple: var(--neon-purple);
+  --color-neon-blue: var(--neon-blue);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-pink: var(--neon-pink);
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Poppins", sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  --background: oklch(0.13 0.04 270);            /* #080B1C */
+  --foreground: oklch(1 0 0);                    /* #FFFFFF */
+  --surface: oklch(0.20 0.05 270);               /* #1B213D */
+  --card: oklch(0.22 0.06 272);                  /* #1F2545 */
+  --card-foreground: oklch(0.95 0.02 270);
+
+  --primary: oklch(0.56 0.24 295);               /* #7C3AED purple */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.20 0.05 270);
+  --secondary-foreground: oklch(0.95 0.02 270);
+  --muted: oklch(0.20 0.04 270);
+  --muted-foreground: oklch(0.72 0.04 270);      /* #9AA4C7 */
+  --accent: oklch(0.72 0.18 220);                /* cyan-ish */
+  --accent-foreground: oklch(0.13 0.04 270);
+  --destructive: oklch(0.65 0.22 25);
+
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.56 0.24 295 / 60%);
+
+  --neon-purple: #7C3AED;
+  --neon-blue: #4F8CFF;
+  --neon-cyan: #00D4FF;
+  --neon-pink: #FF5CF6;
+
+  --gradient-primary: linear-gradient(135deg, #7C3AED 0%, #4F8CFF 100%);
+  --gradient-secondary: linear-gradient(135deg, #FF5CF6 0%, #00D4FF 100%);
+  --gradient-hero: radial-gradient(1200px 600px at 80% -10%, rgba(124,58,237,0.35), transparent 60%),
+                   radial-gradient(900px 500px at 10% 20%, rgba(79,140,255,0.25), transparent 60%),
+                   radial-gradient(700px 500px at 50% 100%, rgba(255,92,246,0.18), transparent 60%);
+
+  --shadow-soft: 0 10px 30px rgba(124,58,237,0.25);
+  --shadow-hover: 0 15px 45px rgba(0,212,255,0.35);
+  --shadow-glow: 0 0 40px rgba(124,58,237,0.35);
+}
+
+.dark { color-scheme: dark; }
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background-color: var(--color-background); color: var(--color-foreground); }
+  body {
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(1000px 600px at 85% -10%, rgba(124,58,237,0.18), transparent 60%),
+      radial-gradient(800px 500px at -10% 30%, rgba(0,212,255,0.10), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  ::selection { background: rgba(124,58,237,0.45); color: #fff; }
+}
+
+@utility glass {
+  background: linear-gradient(180deg, rgba(31,37,69,0.7), rgba(27,33,61,0.55));
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@utility glass-strong {
+  background: linear-gradient(180deg, rgba(31,37,69,0.92), rgba(18,22,42,0.85));
+  border: 1px solid rgba(255,255,255,0.10);
+  backdrop-filter: blur(18px);
+}
+
+@utility text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-2 {
+  background: var(--gradient-secondary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility btn-primary {
+  background: var(--gradient-primary);
+  color: #fff;
+  border-radius: 14px;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  &:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); filter: brightness(1.05); }
+}
+
+@utility btn-ghost {
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  transition: background .2s, border-color .2s;
+  &:hover { background: rgba(255,255,255,0.08); border-color: rgba(0,212,255,0.4); }
+}
+
+@utility neon-border {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gradient-primary);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+    opacity: .6;
+  }
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124,58,237,0.45); }
+  50% { box-shadow: 0 0 40px 8px rgba(0,212,255,0.25); }
+}
+@utility animate-float { animation: float-slow 6s ease-in-out infinite; }
+@utility animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
